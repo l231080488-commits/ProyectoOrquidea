@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyectos | WORKSPACE</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #ffffff;
+      color: #0a0a0a;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0d47a1;
+      padding: 15px 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo a {
+      color: #ffffff;
+      font-size: 1.6em;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #bbdefb;
+    }
+
+    .btn-cerrar {
+      background-color: #1565c0;
+      padding: 8px 15px;
+      border-radius: 10px;
+      color: white !important;
+      font-weight: bold;
+    }
+
+    .proyectos-container {
+      width: 85%;
+      max-width: 1100px;
+      margin: 80px auto 50px auto;
+      text-align: center;
+    }
+
+    .proyectos-container h1 {
+      color: #0d47a1;
+      margin-bottom: 30px;
+    }
+
+    .proyectos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .proyecto-card {
+      background: #e3f2fd;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #90caf9;
+      transition: 0.3s;
+    }
+
+    .proyecto-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 12px rgba(13,71,161,0.4);
+    }
+
+    .proyecto-card h3 {
+      color: #0d47a1;
+      margin-top: 0;
+    }
+
+    .proyecto-card p {
+      color: #37474f;
+    }
+
+    .btn-postular {
+      background: #0d47a1;
+      border: none;
+      color: white;
+      font-weight: bold;
+      padding: 10px 15px;
+      border-radius: 12px;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-postular:hover {
+      background: #1565c0;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #0d47a1;
+      color: #e3f2fd;
+      font-size: 0.9em;
+      margin-top: 40px;
+      border-top: 3px solid #90caf9;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="menu">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="{{ url_for('perfilw') }}">WORKSPACE</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('perfilw') }}">Perfil</a></li>
+        <li><a href="{{ url_for('proyectow') }}">Buscar Proyectos</a></li>
+              <li><a href="{{ url_for('trabajospendientes') }}">Trabajos Pendientes</a></li>
+        <li><a href="{{ url_for('login') }}" class="btn-cerrar">Cerrar Sesión</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="proyectos-container">
+    <h1>Proyectos Disponibles</h1>
+
+    <div class="proyectos-grid">
+
+      {% if proyectos %}
+        {% for p in proyectos %}
+          <div class="proyecto-card">
+            <h3>{{ p.titulo }}</h3>
+            <p>{{ p.descripcion }}</p>
+            <p><strong>Fecha límite:</strong> {{ p.fecha_limite }}</p>
+
+<form method="POST" action="{{ url_for('solicitudes') }}">
+  <input type="hidden" name="proyecto_id" value="{{ p.id }}">
+  <button class="btn-postular">Postularme</button>
+</form>
+
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No hay proyectos disponibles por ahora.</p>
+      {% endif %}
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 WORKSPACE - Potenciando tu futuro profesional</p>
+  </footer>
+
+</body>
+</html>

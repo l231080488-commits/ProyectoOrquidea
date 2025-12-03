@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil del Boss | WORKSPACE</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background: #ffffff;
+      padding: 15px 40px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo a {
+      color: #ff8c00;
+      font-size: 1.6em;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #ff8c00;
+    }
+
+    .btn-cerrar {
+      background-color: #e63946;
+      padding: 8px 15px;
+      border-radius: 10px;
+      color: white !important;
+      font-weight: bold;
+    }
+
+    .perfil-container {
+      background: #ffffff;
+      width: 85%;
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .perfil-info {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .perfil-foto {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 4px solid #ff8c00;
+      object-fit: cover;
+    }
+
+    .perfil-detalles h2 {
+      margin: 0;
+      color: #ff8c00;
+      font-size: 1.9em;
+    }
+
+    .perfil-detalles p {
+      margin: 6px 0;
+      color: #555;
+      font-size: 0.95em;
+    }
+
+    .perfil-opciones {
+      width: 100%;
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .perfil-opciones h3 {
+      color: #ff8c00;
+      font-size: 1.4em;
+      margin-bottom: 20px;
+    }
+
+    .botones {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .btn-accion {
+      padding: 12px 22px;
+      background: linear-gradient(135deg, #ff8c00, #ffb347);
+      color: #fff;
+      font-weight: bold;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn-accion:hover {
+      transform: scale(1.06);
+      box-shadow: 0 4px 10px rgba(255, 140, 0, 0.4);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      background: #ffffff;
+      color: #777;
+      border-top: 2px solid #ff8c00;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo"><a href="{{ url_for('index') }}">WORKSPACE</a></div>
+
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">Inicio</a></li>
+        <li><a href="{{ url_for('proyectob') }}">Mis Proyectos</a></li>
+        <li><a href="{{ url_for('logout') }}" class="btn-cerrar">Cerrar Sesión</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="perfil-container">
+    <section class="perfil-info">
+      <img src="{{ url_for('static', filename='img/perfil_default.png') }}" class="perfil-foto" alt="foto de perfil">
+
+      <div class="perfil-detalles">
+        <h2>{{ boss_obj.name }}</h2>
+        <p><strong>Empresa / Área:</strong> {{ boss_obj.address or '—' }}</p>
+        <p><strong>Usuario:</strong> {{ boss_obj.user.name if boss_obj.user else '—' }}</p>
+        <p><strong>Correo:</strong> {{ boss_obj.user.email if boss_obj.user else '—' }}</p>
+        <p><strong>Descripción:</strong> {{ boss_obj.contact or '—' }}</p>
+      </div>
+    </section>
+
+    <section class="perfil-opciones">
+      <h3>Opciones</h3>
+      <div class="botones">
+        <a href="{{ url_for('crearproyecto') }}" class="btn-accion">Crear Proyecto</a>
+        <a href="{{ url_for('proyectob') }}" class="btn-accion">Mis Proyectos</a>
+        <a href="{{ url_for('perfilb') }}" class="btn-accion">Editar Perfil</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 WORKSPACE - Gestión de Proyectos</p>
+  </footer>
+</body>
+</html>

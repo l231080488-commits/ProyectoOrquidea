@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles del Trabajo</title>
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #ffffff;
+            color: #0a0a0a;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #0d47a1;
+            padding: 15px 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            color: #ffffff;
+            font-size: 1.6em;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #bbdefb;
+        }
+
+        .btn-cerrar {
+            background-color: #1565c0;
+            padding: 8px 15px;
+            border-radius: 10px;
+            color: white !important;
+            font-weight: bold;
+        }
+
+        .contenedor-detalles {
+            width: 85%;
+            max-width: 900px;
+            margin: 70px auto;
+        }
+
+        h1 {
+            color: #0d47a1;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .tarjeta-detalles {
+            background: #e3f2fd;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #90caf9;
+            box-shadow: 0 0 10px rgba(13,71,161,0.25);
+            font-size: 1.1em;
+        }
+
+        .tarjeta-detalles p {
+            margin: 12px 0;
+            color: #37474f;
+        }
+
+        .tarjeta-detalles strong {
+            color: #0d47a1;
+        }
+
+        .btn-accion {
+            background: #0d47a1;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 12px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .btn-accion:hover {
+            background: #1565c0;
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #0d47a1;
+            color: #e3f2fd;
+            font-size: 0.9em;
+            margin-top: 40px;
+            border-top: 3px solid #90caf9;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo"><a href="#">WorkHub</a></div>
+
+        <ul class="nav-links">
+            <li><a href="{{ url_for('perfilw') }}">Perfil</a></li>
+            <li><a href="{{ url_for('solicitudes') }}">Mis Solicitudes</a></li>
+            <li><a href="{{ url_for('trabajospendientes') }}">Trabajos Pendientes</a></li>
+            <li><a href="{{ url_for('login') }}" class="btn-cerrar">Cerrar sesión</a></li>
+        </ul>
+    </div>
+</header>
+
+<div class="contenedor-detalles">
+    <h1>Detalles del Trabajo</h1>
+
+    <div class="tarjeta-detalles">
+
+        <p><strong>Título:</strong> {{ trabajo.titulo }}</p>
+        <p><strong>Cliente:</strong> {{ trabajo.cliente }}</p>
+        <p><strong>Descripción:</strong> {{ trabajo.descripcion }}</p>
+        <p><strong>Fecha límite:</strong> {{ trabajo.fecha_limite }}</p>
+        <p><strong>Pago acordado:</strong> ${{ trabajo.pago }}</p>
+        <p><strong>Estado:</strong> {{ trabajo.estado }}</p>
+
+        <form method="POST" action="{{ url_for('marcar_completado') }}">
+            <input type="hidden" name="id" value="{{ trabajo.id }}">
+            <button class="btn-accion">Marcar como Completado</button>
+        </form>
+
+    </div>
+</div>
+
+<footer>
+    WorkHub © 2025 — Gestión de trabajos freelance
+</footer>
+
+</body>
+</html>

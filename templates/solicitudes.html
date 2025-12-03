@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitudes | WORKSPACE</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #1a1a1a;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #1e3a8a;
+            padding: 18px 45px;
+            display: flex;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            font-size: 1.05em;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background: #2563eb;
+        }
+
+        .btn-cerrar {
+            background: #dc2626 !important;
+            padding: 8px 15px;
+            border-radius: 10px;
+            color: #fff !important;
+            font-weight: bold;
+        }
+
+        /* CONTENIDO */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            color: #1e3a8a;
+            margin-bottom: 30px;
+        }
+
+        .lista-trabajos {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .tarjeta {
+            background: #f8fafc;
+            border-left: 6px solid #3b82f6;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+
+        .tarjeta h3 {
+            font-size: 1.6em;
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        .tarjeta p {
+            margin: 5px 0;
+            font-size: 1.05em;
+            color: #333;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: white;
+        }
+        .bg-pending { background-color: #f59e0b; }
+        .bg-accepted { background-color: #10b981; }
+        .bg-rejected { background-color: #ef4444; }
+
+        .no-data {
+            text-align: center;
+            font-size: 1.2em;
+            color: #4b5563;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <ul>
+            {% if is_boss %}
+                <li><a href="{{ url_for('perfilb') }}">Perfil</a></li>
+                <li><a href="{{ url_for('proyectob') }}">Mis Proyectos</a></li>
+            {% else %}
+                <li><a href="{{ url_for('perfilw') }}">Perfil</a></li>
+                <li><a href="{{ url_for('proyectow') }}">Buscar Proyectos</a></li>
+                <li><a href="{{ url_for('trabajospendientes') }}">Trabajos Pendientes</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('logout') }}" class="btn-cerrar">Cerrar sesión</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        {% if is_boss %}
+            <h1>Solicitudes Recibidas</h1>
+            {% if postulaciones %}
+                <div class="lista-trabajos">
+                    {% for p in postulaciones %}
+                    <div class="tarjeta">
+                        <h3>Proyecto: {{ p.proyecto }}</h3>
+                        <p><strong>Candidato:</strong> {{ p.worker }}</p>
+                        <p><strong>Estado:</strong> 
+                            <span class="badge bg-{{ p.estado }}">{{ p.estado }}</span>
+                        </p>
+                        <!-- Aquí podrías añadir botones para Aceptar/Rechazar en el futuro -->
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="no-data">No has recibido solicitudes aún.</p>
+            {% endif %}
+
+        {% else %}
+            <h1>Mis Postulaciones Enviadas</h1>
+            {% if trabajos %}
+                <div class="lista-trabajos">
+                    {% for t in trabajos %}
+                    <div class="tarjeta">
+                        <h3>{{ t.titulo }}</h3>
+                        <p><strong>Cliente:</strong> {{ t.cliente }}</p>
+                        <p><strong>Fecha límite:</strong> {{ t.fecha_limite }}</p>
+                        <p><strong>Estado:</strong> 
+                            <span class="badge bg-{{ t.estado }}">{{ t.estado }}</span>
+                        </p>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="no-data">No has enviado ninguna postulación.</p>
+            {% endif %}
+        {% endif %}
+    </div>
+
+</body>
+</html>

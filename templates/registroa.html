@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro - Selección | WORKSPACE</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    .logo-login {
+      text-align: center;
+      margin-top: 40px;
+      margin-bottom: 20px;
+    }
+
+    .logo-login h1 a {
+      font-size: 3em;
+      background: linear-gradient(90deg, #007bff, #ff6600);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .seleccion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 90%;
+      max-width: 1000px;
+      margin: 40px auto 0 auto;
+    }
+
+    .box {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 50px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border: 4px solid transparent;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .box.worker {
+      border-color: #007bff;
+    }
+
+    .box.boss {
+      border-color: #ff6600;
+    }
+
+    .box h2 {
+      margin-bottom: 15px;
+      font-size: 2em;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .descripcion {
+      color: #555;
+      margin-bottom: 25px;
+      font-size: 1.05em;
+      line-height: 1.6em;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: bold;
+      color: white;
+      transition: 0.3s;
+      font-size: 1.1em;
+    }
+
+    .btn.worker {
+      background: linear-gradient(90deg, #007bff, #00b48d);
+    }
+
+    .btn.worker:hover {
+      background: linear-gradient(90deg, #00b48d, #007bff);
+    }
+
+    .btn.boss {
+      background: linear-gradient(90deg, #ff6600, #ffb84d);
+    }
+
+    .btn.boss:hover {
+      background: linear-gradient(90deg, #ffb84d, #ff6600);
+    }
+
+    @media (max-width: 780px) {
+      .seleccion-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo-login">
+    <h1><a href="{{ url_for('index') }}">WORKSPACE</a></h1>
+  </div>
+
+  <div class="seleccion-grid">
+
+    <!-- LADO WORKER -->
+    <div class="box worker">
+      <h2>Worker</h2>
+      <p class="descripcion">
+        Como <strong>Worker</strong>, podrás postularte a proyectos publicados por empresas o jefes de proyecto.
+        Tendrás un perfil profesional, mostrarás tus habilidades, enviarás propuestas y trabajarás en proyectos 
+        como programación, diseño, redacción y más.
+      </p>
+      <a href="{{ url_for('registro') }}" class="btn worker">Registrarme como Worker</a>
+    </div>
+
+    <!-- LADO BOSS -->
+    <div class="box boss">
+      <h2>Boss</h2>
+      <p class="descripcion">
+        Como <strong>Boss</strong>, podrás crear proyectos, recibir solicitudes de Workers, revisar perfiles, 
+        contratar talento y supervisar el avance de cada proyecto.
+      </p>
+      <a href="{{ url_for('registrob') }}" class="btn boss">Registrarme como Boss</a>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WORKSPACE - Conectando Profesionales</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #333;
+    }
+
+    header.menu {
+      background-color: #ffffff;
+      padding: 20px 50px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo a {
+      color: #ff7b00;
+      font-size: 1.8em;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      font-size: 1.1em;
+      padding: 8px 12px;
+      transition: 0.3s;
+      border-radius: 10px;
+    }
+
+    .nav-links a:hover {
+      background: #ff7b00;
+      color: #fff;
+    }
+
+    .presentacion {
+      text-align: center;
+      padding: 180px 20px 80px 20px;
+    }
+
+    .bienvenida {
+      font-size: 3em;
+      font-weight: bold;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .resaltado {
+      color: #ff7b00;
+    }
+
+    .intro-burbuja {
+      background: #f6f6f6;
+      border-left: 5px solid #ff7b00;
+      margin: 0 auto;
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 800px;
+      text-align: left;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .features-section {
+      text-align: center;
+      margin: 60px 20px;
+    }
+
+    .features-section h2 {
+      color: #ff7b00;
+      margin-bottom: 40px;
+    }
+
+    .features-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .feature {
+      background: #f6f6f6;
+      border-left: 5px solid #ff7b00;
+      padding: 20px;
+      border-radius: 15px;
+      width: 250px;
+      min-height: 150px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .proyectos-destacados {
+      text-align: center;
+      margin: 60px 20px;
+    }
+
+    .proyectos-destacados h2 {
+      color: #ff7b00;
+      margin-bottom: 30px;
+    }
+
+    .proyectos-grid {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .proyecto-card {
+      background: #f6f6f6;
+      border-left: 5px solid #0072ff;
+      padding: 25px;
+      border-radius: 15px;
+      width: 250px;
+      min-height: 150px;
+      transition: 0.3s;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .proyecto-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .action-buttons {
+      text-align: center;
+      margin: 50px 0;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .button-burbuja {
+      padding: 15px 30px;
+      background: #ff7b00;
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 25px;
+      transition: all 0.3s;
+    }
+
+    .button-burbuja:hover {
+      background: #e96f00;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #ffffff;
+      color: #555;
+      font-size: 0.9em;
+      border-top: 2px solid #ff7b00;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    }
+
+    @media (max-width: 768px) {
+      .features-container, .proyectos-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+      .intro-burbuja {
+        max-width: 90%;
+      }
+      .action-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="menu">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="{{ url_for('index') }}">WORKSPACE</a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="{{ url_for('quienessomos') }}">Quiénes Somos</a></li>
+        <li><a href="{{ url_for('porque') }}">Por qué elegirnos</a></li>
+        <li><a href="{{ url_for('login') }}" class="btn-login">Login</a></li>
+        <li><a href="{{ url_for('registroa') }}" class="btn-registro">Registro</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="presentacion">
+    <h1 class="bienvenida">Bienvenido a <span class="resaltado">WORKSPACE</span></h1>
+
+    <div class="intro-burbuja">
+      <p>
+        WORKSPACE es una plataforma diseñada para conectar personas y potenciar la colaboración profesional. 
+        Aquí podrás crear tu perfil, ofrecer tus habilidades y encontrar oportunidades para desarrollar proyectos de manera eficiente.
+      </p>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <h2>Características Principales</h2>
+    <div class="features-container">
+      <div class="feature">
+        <h3>Conecta Profesionales</h3>
+        <p>Encuentra personas con habilidades complementarias para colaborar en proyectos.</p>
+      </div>
+
+      <div class="feature">
+        <h3>Gestión de Proyectos</h3>
+        <p>Organiza tus tareas, define metas y haz seguimiento del progreso de tus proyectos.</p>
+      </div>
+
+      <div class="feature">
+        <h3>Comunicación Directa</h3>
+        <p>Contacta fácilmente con clientes y colaboradores a través de un sistema de mensajería integrado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="proyectos-destacados">
+    <h2>Tipos de Proyectos</h2>
+    <div class="proyectos-grid">
+      <div class="proyecto-card">
+        <h3>Programación</h3>
+        <p>Desarrollo de software, aplicaciones web y móviles.</p>
+      </div>
+
+      <div class="proyecto-card">
+        <h3>Renderizado</h3>
+        <p>Modelado 3D, animación y visualización gráfica.</p>
+      </div>
+
+      <div class="proyecto-card">
+        <h3>Edición de Video</h3>
+        <p>Montaje, efectos y postproducción audiovisual.</p>
+      </div>
+
+      <div class="proyecto-card">
+        <h3>Fotografía</h3>
+        <p>Sesiones, retoque y creación de contenido visual.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="action-buttons">
+    <a href="{{ url_for('login') }}" class="button-burbuja">Iniciar Sesión</a>
+    <a href="{{ url_for('registroa') }}" class="button-burbuja">Registrarse</a>
+  </div>
+
+  <footer>
+    <p>© 2025 WORKSPACE - Todos los derechos reservados</p>
+  </footer>
+
+</body>
+</html>

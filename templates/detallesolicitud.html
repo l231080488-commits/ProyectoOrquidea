@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle Solicitud | WORKSPACE</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #333;
+    }
+
+    header {
+      background-color: #fff;
+      padding: 15px 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      border-bottom: 3px solid #ffb703;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+    }
+
+    header a {
+      color: #ffb703;
+      font-weight: bold;
+      font-size: 1.1em;
+      text-decoration: none;
+    }
+
+    main {
+      width: 85%;
+      max-width: 800px;
+      margin: 120px auto 40px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 20px;
+      border: 2px solid #ffb703;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      animation: fadeIn 0.4s ease;
+    }
+
+    h1 {
+      color: #ffb703;
+      margin-bottom: 15px;
+      font-size: 1.8em;
+      text-align: center;
+    }
+
+    p {
+      margin-bottom: 20px;
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 10px;
+      font-size: 1.1em;
+    }
+
+    strong {
+      color: #ffb703;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="{{ url_for('solicitudes') }}">← Volver a solicitudes</a>
+  </header>
+
+  <main>
+    {% if solicitud %}
+      <h1>{{ solicitud.proyecto }}</h1>
+      <p>{{ solicitud.descripcion }}</p>
+
+      <ul>
+        <li><strong>Categoría:</strong> {{ solicitud.categoria }}</li>
+        <li><strong>Fecha entrega:</strong> {{ solicitud.fecha_entrega }}</li>
+        <li><strong>Presupuesto:</strong> {{ solicitud.presupuesto }}</li>
+      </ul>
+
+    {% else %}
+      <p>Solicitud no encontrada.</p>
+    {% endif %}
+  </main>
+
+</body>
+</html>

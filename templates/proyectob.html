@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Proyectos | WORKSPACE</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #333;
+    }
+
+    header.menu {
+      background-color: #ffb703;
+      padding: 20px 50px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo a {
+      color: #000;
+      font-size: 1.8em;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 8px;
+      color: #000;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(0,0,0,0.15);
+    }
+
+    main.proyectos-container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 140px auto 40px auto;
+      text-align: center;
+    }
+
+    main h1 {
+      font-size: 2.6em;
+      color: #1f2a45;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    .proyectos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .proyecto-card {
+      background: #ffffff;
+      border-left: 5px solid #ffb703;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      text-align: left;
+    }
+
+    .proyecto-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .proyecto-card h3 {
+      color: #1f2a45;
+      margin-bottom: 10px;
+      font-size: 1.4em;
+    }
+
+    .proyecto-card p {
+      margin-bottom: 8px;
+      color: #444;
+      line-height: 1.4;
+    }
+
+    .btn-accion {
+      margin-top: 10px;
+      background: #ffb703;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+      color: #000;
+    }
+
+    .btn-accion:hover {
+      background: #1f2a45;
+      color: #fff;
+    }
+
+    .crear-proyecto {
+      margin-top: 40px;
+    }
+
+    .btn-crear {
+      background: #1f2a45;
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-crear:hover {
+      background: #ffb703;
+      color: #000;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #f1f1f1;
+      font-size: 0.9em;
+      margin-top: 50px;
+      color: #444;
+      border-top: 2px solid #ffb703;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="menu">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="{{ url_for('perfilb') }}">WORKSPACE</a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="{{ url_for('perfilb') }}">Perfil</a></li>
+        <li><a href="{{ url_for('proyectob') }}">Mis Proyectos</a></li>
+        <li><a href="{{ url_for('login') }}">Cerrar Sesión</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="proyectos-container">
+
+    <h1>Mis Proyectos</h1>
+
+    <div class="proyectos-grid">
+
+      {% for proyecto in proyectos %}
+      <div class="proyecto-card">
+        <h3>{{ proyecto.titulo }}</h3>
+        <p>{{ proyecto.descripcion }}</p>
+        <p><strong>Fecha límite:</strong> {{ proyecto.fecha_limite }}</p>
+        <p><strong>Postulaciones:</strong> {{ proyecto.postulaciones }} Workers</p>
+
+        <!-- Ruta correcta según tu criterio -->
+        <a href="{{ url_for('detallesolicitud', id=proyecto.id) }}" class="btn-accion">
+          Ver / Administrar
+        </a>
+      </div>
+      {% endfor %}
+
+    </div>
+
+    <div class="crear-proyecto">
+      <a href="{{ url_for('crearproyecto') }}" class="btn-crear">Crear Nuevo Proyecto</a>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2025 WORKSPACE - Gestión de Proyectos</p>
+  </footer>
+
+</body>
+</html>

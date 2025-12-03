@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabajos Pendientes</title>
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #ffffff;
+            color: #0a0a0a;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #0d47a1;
+            padding: 15px 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #bbdefb;
+        }
+
+        .btn-cerrar {
+            background-color: #1565c0;
+            padding: 6px 14px;
+            border-radius: 10px;
+            color: white !important;
+            font-weight: bold;
+        }
+
+        /* CONTENIDO */
+        .container {
+            width: 85%;
+            max-width: 1100px;
+            margin: 70px auto 50px auto;
+            text-align: center;
+        }
+
+        h1 {
+            color: #0d47a1;
+            margin-bottom: 35px;
+        }
+
+        .lista-trabajos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 25px;
+        }
+
+        .tarjeta {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #90caf9;
+            transition: 0.3s;
+            text-align: left;
+        }
+
+        .tarjeta:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 12px rgba(13,71,161,0.4);
+        }
+
+        .tarjeta h3 {
+            color: #0d47a1;
+            margin-top: 0;
+        }
+
+        .tarjeta p {
+            color: #37474f;
+            margin: 8px 0;
+        }
+
+        /* BOTÓN */
+        .btn-accion {
+            background: #0d47a1;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 10px 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-accion:hover {
+            background: #1565c0;
+            transform: scale(1.05);
+        }
+
+        /* NO DATA */
+        .no-data {
+            margin-top: 40px;
+            font-size: 1.2em;
+            color: #37474f;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="{{ url_for('perfilw') }}">Perfil</a></li>
+            <li><a href="{{ url_for('solicitudes') }}">Mis Solicitudes</a></li>
+            <li><a href="{{ url_for('trabajospendientes') }}">Trabajos Pendientes</a></li>
+            <li><a href="{{ url_for('login') }}" class="btn-cerrar">Cerrar sesión</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Trabajos Pendientes</h1>
+
+        {% if trabajos %}
+            <div class="lista-trabajos">
+                {% for t in trabajos %}
+                    <div class="tarjeta">
+
+                        <h3>{{ t.titulo }}</h3>
+
+                        <p><strong>Cliente:</strong> {{ t.cliente }}</p>
+                        <p><strong>Descripción:</strong> {{ t.descripcion }}</p>
+                        <p><strong>Fecha límite:</strong> {{ t.fecha_limite }}</p>
+
+                        <form method="POST" action="{{ url_for('ver_trabajopendiente') }}">
+                            <input type="hidden" name="id" value="{{ t.id }}">
+                            <button class="btn-accion">Ver Detalles</button>
+                        </form>
+
+                    </div>
+                {% endfor %}
+            </div>
+
+        {% else %}
+            <p class="no-data">No tienes trabajos pendientes por ahora.</p>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

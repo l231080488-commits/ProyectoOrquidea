@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil del Worker | WORKSPACE</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f4f6f9;
+      color: #1a1a1a;
+    }
+
+    header {
+      background: #1e3a8a;
+      padding: 18px 45px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .logo a {
+      color: #fff;
+      font-size: 1.8em;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      font-size: 1.05em;
+      transition: 0.3s;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .nav-links a:hover {
+      background: #2563eb;
+    }
+
+    .btn-cerrar {
+      background: #dc2626 !important;
+      padding: 8px 15px;
+      border-radius: 10px;
+      color: #fff !important;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-cerrar:hover {
+      background: #b91c1c !important;
+    }
+
+    .perfil-container {
+      width: 90%;
+      max-width: 900px;
+      margin: 60px auto;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .perfil-info {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      margin-bottom: 25px;
+    }
+
+    .perfil-foto {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 4px solid #1e40af;
+      object-fit: cover;
+    }
+
+    .perfil-detalles h2 {
+      font-size: 2em;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+    }
+
+    .perfil-detalles p {
+      margin: 5px 0;
+      font-size: 1.05em;
+      color: #333;
+    }
+
+    .perfil-opciones {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .perfil-opciones h3 {
+      font-size: 1.5em;
+      margin-bottom: 15px;
+      color: #1e3a8a;
+      font-weight: bold;
+    }
+
+    .botones {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-accion {
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      color: white;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 15px;
+      font-weight: bold;
+      font-size: 1.05em;
+      transition: 0.3s;
+    }
+
+    .btn-accion:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 12px rgba(30,64,175,0.5);
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 20px;
+      background: #1e3a8a;
+      text-align: center;
+      color: #dbeafe;
+      font-size: 0.9em;
+      border-top: 4px solid #3b82f6;
+    }
+
+    @media (max-width: 768px) {
+      .perfil-info {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .perfil-detalles {
+        text-align: center;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo"><a href="{{ url_for('index') }}">WORKSPACE</a></div>
+
+    <ul class="nav-links">
+      <li><a href="{{ url_for('index') }}">Inicio</a></li>
+      <li><a href="{{ url_for('proyectow') }}">Buscar Proyectos</a></li>
+      <li><a href="{{ url_for('trabajospendientes') }}">Trabajos Pendientes</a></li>
+      <!-- CORRECCIÓN AQUÍ: Cambiado de 'login' a 'logout' -->
+      <li><a href="{{ url_for('logout') }}" class="btn-cerrar">Cerrar Sesión</a></li>
+    </ul>
+  </header>
+
+  <main class="perfil-container">
+    <section class="perfil-info">
+      <img src="{{ url_for('static', filename='img/perfil_default.png') }}" alt="Foto de perfil" class="perfil-foto">
+
+      <div class="perfil-detalles">
+        <h2>{{ worker.nombre }}</h2>
+        <p><strong>Profesión:</strong> {{ worker.profesion }}</p>
+        <p><strong>Ubicación:</strong> {{ worker.ubicacion }}</p>
+        <p><strong>Correo:</strong> {{ worker.correo }}</p>
+        <p><strong>Descripción:</strong> {{ worker.descripcion }}</p>
+      </div>
+    </section>
+
+    <section class="perfil-opciones">
+      <h3>Opciones</h3>
+      <div class="botones">
+        <a href="{{ url_for('proyectow') }}" class="btn-accion">Buscar Proyectos</a>
+        <a href="{{ url_for('solicitudes') }}" class="btn-accion">Mis Solicitudes</a>
+        <a href="{{ url_for('trabajospendientes') }}" class="btn-accion">Trabajos Pendientes</a>
+        <a href="{{ url_for('perfilw') }}" class="btn-accion">Editar Perfil</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 WORKSPACE - Potenciando tu futuro profesional</p>
+  </footer>
+</body>
+</html>
